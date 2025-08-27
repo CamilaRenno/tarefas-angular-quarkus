@@ -1,0 +1,35 @@
+<p-menubar [model]="[]">
+  <ng-template pTemplate="start">
+    <span class="font-bold">To-Do</span>
+  </ng-template>
+</p-menubar>
+
+<app-task-form (save)="addTask($event)"></app-task-form>
+
+<div class="p-3">
+  <p-table [value]="tasks" [loading]="loading" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:3rem"></th>
+        <th>Título</th>
+        <th>Descrição</th>
+        <th>Status</th>
+        <th style="width:6rem">Ações</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-t>
+      <tr>
+        <td><p-checkbox [binary]="true" [ngModel]="t.done" (onChange)="toggle(t)"></p-checkbox></td>
+        <td [style.textDecoration]="t.done ? 'line-through' : 'none'">{{t.title}}</td>
+        <td>{{t.description}}</td>
+        <td>
+          <span class="pi" [ngClass]="t.done ? 'pi-check-circle text-green-600' : 'pi-circle-off text-gray-400'"></span>
+          {{ t.done ? 'Concluída' : 'Pendente' }}
+        </td>
+        <td>
+          <button pButton icon="pi pi-trash" severity="danger" (click)="remove(t)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

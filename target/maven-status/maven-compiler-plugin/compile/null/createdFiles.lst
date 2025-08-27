@@ -1,0 +1,3 @@
+br\com\todo\api\TaskResource.class
+br\com\todo\domain\Task.class
+META-INF\panache-archive.marker
